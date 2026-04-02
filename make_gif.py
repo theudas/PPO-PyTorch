@@ -7,8 +7,8 @@ import torch
 import numpy as np
 from PIL import Image
 
-import gym
-import roboschool
+import gymnasium as gym
+# import roboschool
 
 from PPO import PPO
 
@@ -42,7 +42,7 @@ def save_gif_images(env_name, has_continuous_action_space, max_ep_len, action_st
 	lr_actor = 0.0003         # learning rate for actor
 	lr_critic = 0.001         # learning rate for critic
 
-	env = gym.make(env_name)
+	env = gym.make(env_name, render_mode = 'rgb_array')
 
 	# state space dimension
 	state_dim = env.observation_space.shape[0]
@@ -91,14 +91,14 @@ def save_gif_images(env_name, has_continuous_action_space, max_ep_len, action_st
 	for ep in range(1, total_test_episodes+1):
 
 		ep_reward = 0
-		state = env.reset()
+		state, _ = env.reset()
 
 		for t in range(1, max_ep_len+1):
 		    action = ppo_agent.select_action(state)
-		    state, reward, done, _ = env.step(action)
+		    state, reward, done, _, _ = env.step(action)
 		    ep_reward += reward
 
-		    img = env.render(mode = 'rgb_array')
+		    img = env.render()
 
 		    img = Image.fromarray(img)
 		    img.save(gif_images_dir + '/' + str(t).zfill(6) + '.jpg')
@@ -180,10 +180,10 @@ def list_gif_size(env_name):
 
 if __name__ == '__main__':
 
-	# env_name = "CartPole-v1"
-	# has_continuous_action_space = False
-	# max_ep_len = 400
-	# action_std = None
+	env_name = "CartPole-v1"
+	has_continuous_action_space = False
+	max_ep_len = 400
+	action_std = None
 
 	# env_name = "LunarLander-v2"
 	# has_continuous_action_space = False
@@ -200,10 +200,10 @@ if __name__ == '__main__':
 	# max_ep_len = 1000           # max timesteps in one episode
 	# action_std = 0.1            # set same std for action distribution which was used while saving
 
-	env_name = "RoboschoolHalfCheetah-v1"
-	has_continuous_action_space = True
-	max_ep_len = 1000           # max timesteps in one episode
-	action_std = 0.1            # set same std for action distribution which was used while saving
+	# env_name = "RoboschoolHalfCheetah-v1"
+	# has_continuous_action_space = True
+	# max_ep_len = 1000           # max timesteps in one episode
+	# action_std = 0.1            # set same std for action distribution which was used while saving
 
 	# env_name = "RoboschoolHopper-v1"
 	# has_continuous_action_space = True
